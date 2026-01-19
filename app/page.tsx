@@ -21,7 +21,7 @@ export default async function HomePage() {
   return (
     <div className="min-h-screen">
       <Navigation />
-      <main>
+      <main className="pt-16">
         <HeroSection />
         <FinancingPartners />
         <CurrentSelection vehicles={vehicles || []} />

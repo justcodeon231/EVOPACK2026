@@ -43,7 +43,7 @@ export function Navigation() {
   }, [pathname])
 
   return (
-    <div className="min-h-screen">
+    <>
       {/* Fixed Top Navbar */}
       <header className={`fixed top-0 left-0 right-0 z-50 bg-background border-b border-border/50 transition-all ${
         isScrolled ? 'shadow-sm' : ''
@@ -147,6 +147,6 @@ export function Navigation() {
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
-    </div>
+    </>
   )
 }

@@ -29,7 +29,7 @@ export default async function ShowroomPage() {
     <div className="min-h-screen">
       <Navigation />
 
-      <section className="relative bg-primary text-primary-foreground py-16 md:py-20 mt-16 md:mt-20">
+      <section className="relative bg-primary text-primary-foreground py-16 md:py-20 pt-32 md:pt-36">
         <div className="container mx-auto px-4 md:px-6 lg:px-12">
           <div className="max-w-3xl">
             <span className="text-xs uppercase tracking-widest text-accent font-medium">
