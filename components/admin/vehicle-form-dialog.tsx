@@ -29,7 +29,7 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
     mileage: vehicle?.mileage || 0,
     fuel_type: vehicle?.fuel_type || "Petrol",
     transmission: vehicle?.transmission || "Automatic",
-    body_type: vehicle?.body_type || "Sedan",
+    body_type: vehicle?.body_style || "Sedan",
     availability_status: vehicle?.availability_status || "Available",
     description: vehicle?.description || "",
     image_url: vehicle?.image_url || "",
