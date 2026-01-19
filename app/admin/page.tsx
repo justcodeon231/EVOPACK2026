@@ -1,8 +1,27 @@
 import { getSupabaseServerClient } from '@/lib/supabase/server'
 import { AdminDashboardClient } from './page-client'
+import { redirect } from 'next/navigation'
 
 export default async function AdminOverview() {
   const supabase = await getSupabaseServerClient()
+
+  // Get authenticated user
+  const { data: { user } } = await supabase.auth.getUser()
+  
+  if (!user) {
+    redirect('/auth/login')
+  }
+
+  // Get user profile
+  const { data: currentUser } = await supabase
+    .from('users')
+    .select('*')
+    .eq('auth_user_id', user.id)
+    .single()
+
+  if (!currentUser || currentUser.role !== 'admin') {
+    redirect('/sales')
+  }
 
   // Fetch recent 5 leads with vehicle info
   const { data: leads } = await supabase
@@ -53,6 +72,7 @@ export default async function AdminOverview() {
 
   return (
     <AdminDashboardClient
+      currentUser={currentUser}
       recentLeads={leads || []}
       stats={{
         totalLeads,

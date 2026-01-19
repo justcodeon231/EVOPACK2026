@@ -1,10 +1,27 @@
 import { getSupabaseServerClient } from '@/lib/supabase/server'
 import { SalesDashboardClient } from './page-client'
-import { mockUsers } from '@/lib/mock-data'
+import { redirect } from 'next/navigation'
 
 export default async function SalesOverview() {
   const supabase = await getSupabaseServerClient()
-  const currentUser = mockUsers[1] // Sales user - in production, get from session
+
+  // Get authenticated user
+  const { data: { user } } = await supabase.auth.getUser()
+  
+  if (!user) {
+    redirect('/auth/login')
+  }
+
+  // Get user profile
+  const { data: currentUser } = await supabase
+    .from('users')
+    .select('*')
+    .eq('auth_user_id', user.id)
+    .single()
+
+  if (!currentUser) {
+    redirect('/auth/login')
+  }
 
   // Fetch leads assigned to this sales person with vehicle info
   const { data: assignedLeads } = await supabase
@@ -18,7 +35,7 @@ export default async function SalesOverview() {
       created_at,
       vehicle:vehicles(brand, model, year, price)
     `)
-    .eq('assigned_to', currentUser.id)
+    .eq('assigned_sales_id', currentUser.id)
     .order('created_at', { ascending: false })
 
   // Calculate stats
@@ -37,6 +54,7 @@ export default async function SalesOverview() {
 
   return (
     <SalesDashboardClient
+      currentUser={currentUser}
       assignedLeads={assignedLeads || []}
       stats={{
         assignedCount,

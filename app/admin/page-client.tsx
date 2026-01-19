@@ -3,8 +3,8 @@
 import { DashboardLayout } from "@/components/dashboard/dashboard-layout"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { mockUsers } from "@/lib/mock-data"
 import { Activity } from "lucide-react"
+import type { User } from "@/lib/types"
 
 type Lead = {
   id: string
@@ -22,6 +22,7 @@ type Lead = {
 }
 
 interface AdminDashboardClientProps {
+  currentUser: User
   recentLeads: Lead[]
   stats: {
     totalLeads: number
@@ -34,8 +35,7 @@ interface AdminDashboardClientProps {
   }
 }
 
-export function AdminDashboardClient({ recentLeads, stats }: AdminDashboardClientProps) {
-  const currentUser = mockUsers[0]
+export function AdminDashboardClient({ currentUser, recentLeads, stats }: AdminDashboardClientProps) {
 
   const getStatusColor = (status: string) => {
     switch (status) {

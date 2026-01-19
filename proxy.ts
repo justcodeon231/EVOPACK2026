@@ -28,7 +28,32 @@ export async function proxy(request: NextRequest) {
   )
 
   // Refresh session if expired - required for Server Components
-  await supabase.auth.getUser()
+  const { data: { user } } = await supabase.auth.getUser()
+
+  // Protected routes
+  const protectedRoutes = ['/admin', '/sales']
+  const isProtectedRoute = protectedRoutes.some(route => 
+    request.nextUrl.pathname.startsWith(route)
+  )
+
+  // Redirect to login if accessing protected route without auth
+  if (isProtectedRoute && !user) {
+    const redirectUrl = new URL('/auth/login', request.url)
+    return NextResponse.redirect(redirectUrl)
+  }
+
+  // If user is authenticated and trying to access login, redirect to appropriate dashboard
+  if (user && request.nextUrl.pathname === '/auth/login') {
+    const { data: userData } = await supabase
+      .from('users')
+      .select('role')
+      .eq('email', user.email)
+      .single()
+    
+    const redirectPath = userData?.role === 'admin' ? '/admin' : '/sales'
+    const redirectUrl = new URL(redirectPath, request.url)
+    return NextResponse.redirect(redirectUrl)
+  }
 
   return supabaseResponse
 }

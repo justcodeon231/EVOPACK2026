@@ -2,13 +2,14 @@
 
 import type { ReactNode } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { LayoutDashboard, Users, Car, Menu, X, UserCircle } from "lucide-react"
+import { LayoutDashboard, Users, Car, Menu, X, UserCircle, LogOut } from "lucide-react"
 import { useState } from "react"
 import type { User as UserType } from "@/lib/types"
+import { getSupabaseBrowserClient } from "@/lib/supabase/client"
 
 interface DashboardLayoutProps {
   children: ReactNode
@@ -19,9 +20,18 @@ interface DashboardLayoutProps {
 
 export function DashboardLayout({ children, currentUser, pageTitle, pageSubtext }: DashboardLayoutProps) {
   const pathname = usePathname()
+  const router = useRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
 
   const isAdmin = currentUser.role === "admin"
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true)
+    const supabase = getSupabaseBrowserClient()
+    await supabase.auth.signOut()
+    router.push('/auth/login')
+  }
 
   const adminNavItems = [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
@@ -102,7 +112,7 @@ export function DashboardLayout({ children, currentUser, pageTitle, pageSubtext 
           </nav>
 
           {/* User info */}
-          <div className="p-4 border-t border-border/50">
+          <div className="p-4 border-t border-border/50 space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{currentUser.full_name}</p>
@@ -112,6 +122,16 @@ export function DashboardLayout({ children, currentUser, pageTitle, pageSubtext 
                 {currentUser.role}
               </Badge>
             </div>
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="w-full bg-transparent"
+              onClick={handleLogout}
+              disabled={isLoggingOut}
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              {isLoggingOut ? "Signing out..." : "Sign Out"}
+            </Button>
           </div>
         </div>
       </aside>

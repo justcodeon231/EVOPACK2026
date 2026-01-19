@@ -2,8 +2,8 @@
 
 import { DashboardLayout } from "@/components/dashboard/dashboard-layout"
 import { Card, CardContent } from "@/components/ui/card"
-import { mockUsers } from "@/lib/mock-data"
 import { Badge } from "@/components/ui/badge"
+import type { User } from "@/lib/types"
 
 type Lead = {
   id: string
@@ -21,6 +21,7 @@ type Lead = {
 }
 
 interface SalesDashboardClientProps {
+  currentUser: User
   assignedLeads: Lead[]
   stats: {
     assignedCount: number
@@ -30,8 +31,7 @@ interface SalesDashboardClientProps {
   }
 }
 
-export function SalesDashboardClient({ assignedLeads, stats }: SalesDashboardClientProps) {
-  const currentUser = mockUsers[1] // Sales user
+export function SalesDashboardClient({ currentUser, assignedLeads, stats }: SalesDashboardClientProps) {
 
   const getStatusColor = (status: string) => {
     switch (status) {
