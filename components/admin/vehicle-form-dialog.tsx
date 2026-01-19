@@ -219,17 +219,6 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
-            <Textarea
-              id="description"
-              value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="min-h-[100px]"
-              placeholder="Enter vehicle description..."
-            />
-          </div>
-
           {error && (
             <div className="p-3 rounded-sm text-sm bg-red-500/10 text-red-600 border border-red-500/20">
               {error}
