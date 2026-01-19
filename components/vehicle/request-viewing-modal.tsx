@@ -177,19 +177,18 @@ export function RequestViewingModal({
                 </div>
               </div>
 
-              {/* Portfolio Manager */}
+              {/* Portfolio Manager - Optional */}
               <div className="space-y-2">
                 <Label htmlFor="portfolioManager" className="text-sm text-foreground">
-                  Select a Portfolio Manager
+                  Select a Portfolio Manager <span className="text-muted-foreground">(Optional)</span>
                 </Label>
                 <select
                   id="portfolioManager"
                   value={formData.portfolioManager}
                   onChange={(e) => setFormData({ ...formData, portfolioManager: e.target.value })}
                   className="w-full px-3 py-2 text-sm bg-card border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
-                  required
                 >
-                  <option value="">Select a Portfolio Manager</option>
+                  <option value="">No Preference</option>
                   <option value="james">James Mitchell - Performance Vehicles</option>
                   <option value="sarah">Sarah Chen - Luxury Sedans</option>
                   <option value="david">David Thompson - SUV Specialist</option>

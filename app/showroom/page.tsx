@@ -5,6 +5,8 @@ import { FinancingPartnersMarquee } from '@/components/financing-partners-marque
 import { getSupabaseServerClient } from '@/lib/supabase/server'
 import { ShowroomClient } from './page-client'
 
+export const revalidate = 0 // Disable cache for this page
+
 export default async function ShowroomPage() {
   const supabase = await getSupabaseServerClient()
 
@@ -12,14 +14,16 @@ export default async function ShowroomPage() {
   const { data: vehicles, error } = await supabase
     .from('vehicles')
     .select('*')
-    .eq('availability_status', 'Available')
     .order('created_at', { ascending: false })
 
   if (error) {
     console.error('[v0] Error fetching vehicles:', error)
   }
 
-  console.log('[v0] Fetched vehicles from database:', vehicles?.length || 0)
+  console.log('[v0] Fetched vehicles from database:', vehicles?.length || 0, 'vehicles')
+  
+  // Get unique brands from vehicles for filtering
+  const brands = Array.from(new Set(vehicles?.map(v => v.brand) || []))
 
   return (
     <div className="min-h-screen">
@@ -42,7 +46,7 @@ export default async function ShowroomPage() {
         </div>
       </section>
 
-      <ShowroomClient vehicles={vehicles || []} />
+      <ShowroomClient vehicles={vehicles || []} availableBrands={brands} />
 
       <FinancingPartnersMarquee
         showHeading={true}

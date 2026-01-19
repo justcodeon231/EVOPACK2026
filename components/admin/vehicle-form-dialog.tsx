@@ -29,7 +29,18 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
     mileage: vehicle?.mileage || 0,
     fuel_type: vehicle?.fuel_type || "Petrol",
     transmission: vehicle?.transmission || "Automatic",
+    drive_type: vehicle?.drive_type || "RWD",
     body_style: vehicle?.body_style || "Sedan",
+    exterior_color: vehicle?.exterior_color || "",
+    interior_color: vehicle?.interior_color || "",
+    engine: vehicle?.engine || "",
+    power: vehicle?.power || "",
+    seats: vehicle?.seats || 5,
+    doors: vehicle?.doors || 4,
+    condition: vehicle?.condition || "Excellent",
+    service_history: vehicle?.service_history || "",
+    previous_owners: vehicle?.previous_owners || 0,
+    warranty: vehicle?.warranty || "",
     availability_status: vehicle?.availability_status || "Available",
     image_url: vehicle?.image_url || "",
   })
@@ -60,7 +71,18 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
         mileage: 0,
         fuel_type: "Petrol",
         transmission: "Automatic",
+        drive_type: "RWD",
         body_style: "Sedan",
+        exterior_color: "",
+        interior_color: "",
+        engine: "",
+        power: "",
+        seats: 5,
+        doors: 4,
+        condition: "Excellent",
+        service_history: "",
+        previous_owners: 0,
+        warranty: "",
         availability_status: "Available",
         image_url: "",
       })
@@ -158,22 +180,6 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="transmission">Transmission</Label>
-              <Select
-                value={formData.transmission}
-                onValueChange={(value) => setFormData({ ...formData, transmission: value })}
-              >
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Automatic">Automatic</SelectItem>
-                  <SelectItem value="Manual">Manual</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-2">
               <Label htmlFor="body_style">Body Style</Label>
               <Select
                 value={formData.body_style}
@@ -192,6 +198,144 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
                 </SelectContent>
               </Select>
             </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="drive_type">Drive Type</Label>
+              <Select
+                value={formData.drive_type}
+                onValueChange={(value) => setFormData({ ...formData, drive_type: value })}
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="FWD">FWD</SelectItem>
+                  <SelectItem value="RWD">RWD</SelectItem>
+                  <SelectItem value="AWD">AWD</SelectItem>
+                  <SelectItem value="4WD">4WD</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="exterior_color">Exterior Color</Label>
+              <Input
+                id="exterior_color"
+                value={formData.exterior_color}
+                onChange={(e) => setFormData({ ...formData, exterior_color: e.target.value })}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="interior_color">Interior Color</Label>
+              <Input
+                id="interior_color"
+                value={formData.interior_color}
+                onChange={(e) => setFormData({ ...formData, interior_color: e.target.value })}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="engine">Engine</Label>
+              <Input
+                id="engine"
+                value={formData.engine}
+                onChange={(e) => setFormData({ ...formData, engine: e.target.value })}
+                placeholder="e.g., 2.0L Turbo I4"
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="power">Power</Label>
+              <Input
+                id="power"
+                value={formData.power}
+                onChange={(e) => setFormData({ ...formData, power: e.target.value })}
+                placeholder="e.g., 300hp / 400Nm"
+                required
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="seats">Seats</Label>
+              <Input
+                id="seats"
+                type="number"
+                value={formData.seats}
+                onChange={(e) => setFormData({ ...formData, seats: parseInt(e.target.value) })}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="doors">Doors</Label>
+              <Input
+                id="doors"
+                type="number"
+                value={formData.doors}
+                onChange={(e) => setFormData({ ...formData, doors: parseInt(e.target.value) })}
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="previous_owners">Previous Owners</Label>
+              <Input
+                id="previous_owners"
+                type="number"
+                value={formData.previous_owners}
+                onChange={(e) => setFormData({ ...formData, previous_owners: parseInt(e.target.value) })}
+                required
+              />
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="condition">Condition</Label>
+            <Select
+              value={formData.condition}
+              onValueChange={(value) => setFormData({ ...formData, condition: value })}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Excellent">Excellent</SelectItem>
+                <SelectItem value="Very Good">Very Good</SelectItem>
+                <SelectItem value="Good">Good</SelectItem>
+                <SelectItem value="Fair">Fair</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="service_history">Service History</Label>
+            <Textarea
+              id="service_history"
+              value={formData.service_history}
+              onChange={(e) => setFormData({ ...formData, service_history: e.target.value })}
+              placeholder="Full service history available..."
+              rows={2}
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="warranty">Warranty</Label>
+            <Input
+              id="warranty"
+              value={formData.warranty}
+              onChange={(e) => setFormData({ ...formData, warranty: e.target.value })}
+              placeholder="e.g., 3 Year / 100,000km Manufacturer Warranty"
+            />
           </div>
 
           <div className="space-y-2">

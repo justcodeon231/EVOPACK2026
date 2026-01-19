@@ -34,9 +34,10 @@ type Vehicle = {
 
 interface ShowroomClientProps {
   vehicles: Vehicle[]
+  availableBrands: string[]
 }
 
-export function ShowroomClient({ vehicles }: ShowroomClientProps) {
+export function ShowroomClient({ vehicles, availableBrands }: ShowroomClientProps) {
   const [filters, setFilters] = useState({
     brands: [] as string[],
     priceRange: { min: '', max: '' },
@@ -124,9 +125,8 @@ export function ShowroomClient({ vehicles }: ShowroomClientProps) {
     <section className="py-8 md:py-12 lg:py-16">
       <div className="container mx-auto px-4 md:px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row gap-6 md:gap-8 lg:gap-12">
-          <div className="hidden lg:block">
-            <FilterSidebar filters={filters} onFilterChange={setFilters} />
-          </div>
+          {/* Filter Sidebar - visible on all screens */}
+          <FilterSidebar filters={filters} onFilterChange={setFilters} availableBrands={availableBrands} />
 
           {/* Vehicle Grid */}
           <div className="flex-1 space-y-12">
