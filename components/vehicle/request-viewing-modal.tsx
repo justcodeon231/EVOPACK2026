@@ -1,12 +1,13 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { createLead } from "@/app/actions/leads"
+import { getSalespeople } from "@/app/actions/users"
 
 interface RequestViewingModalProps {
   isOpen: boolean
@@ -34,6 +35,19 @@ export function RequestViewingModal({
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null)
+  const [salespeople, setSalespeople] = useState<Array<{ id: string; full_name: string; email: string }>>([])
+
+  useEffect(() => {
+    const fetchSalespeople = async () => {
+      const result = await getSalespeople()
+      if (result.success && result.data) {
+        setSalespeople(result.data)
+      }
+    }
+    if (isOpen) {
+      fetchSalespeople()
+    }
+  }, [isOpen])
 
   if (!isOpen) return null
 
@@ -189,10 +203,11 @@ export function RequestViewingModal({
                   className="w-full px-3 py-2 text-sm bg-card border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                 >
                   <option value="">No Preference</option>
-                  <option value="james">James Mitchell - Performance Vehicles</option>
-                  <option value="sarah">Sarah Chen - Luxury Sedans</option>
-                  <option value="david">David Thompson - SUV Specialist</option>
-                  <option value="emma">Emma Roberts - Classic & Exotic</option>
+                  {salespeople.map((person) => (
+                    <option key={person.id} value={person.id}>
+                      {person.full_name}
+                    </option>
+                  ))}
                 </select>
               </div>
 

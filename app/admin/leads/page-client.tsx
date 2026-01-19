@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Search, Filter, X } from 'lucide-react'
 import { updateLeadStatus, deleteLead, assignLead } from '@/app/actions/leads'
+import { getSalespeople } from '@/app/actions/users'
 import { mockUsers } from '@/lib/mock-data'
 
 type Lead = {
@@ -42,10 +43,21 @@ export function AdminLeadsClient({ initialLeads }: AdminLeadsClientProps) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads)
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
   const [detailOpen, setDetailOpen] = useState(false)
+  const [salespeople, setSalespeople] = useState<Array<{ id: string; full_name: string; email: string }>>([])
 
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<string>('all')
   const [sourceFilter, setSourceFilter] = useState<string>('all')
+
+  useEffect(() => {
+    const fetchSalespeople = async () => {
+      const result = await getSalespeople()
+      if (result.success && result.data) {
+        setSalespeople(result.data)
+      }
+    }
+    fetchSalespeople()
+  }, [])
 
   const filteredLeads = leads.filter((lead) => {
     if (statusFilter !== 'all' && lead.status !== statusFilter) return false
@@ -321,10 +333,11 @@ export function AdminLeadsClient({ initialLeads }: AdminLeadsClientProps) {
                         <SelectValue placeholder="Select salesperson..." />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="sales1">James Mitchell</SelectItem>
-                        <SelectItem value="sales2">Sarah Chen</SelectItem>
-                        <SelectItem value="sales3">David Thompson</SelectItem>
-                        <SelectItem value="sales4">Emma Roberts</SelectItem>
+                        {salespeople.map((person) => (
+                          <SelectItem key={person.id} value={person.id}>
+                            {person.full_name}
+                          </SelectItem>
+                        ))}
                       </SelectContent>
                     </Select>
                   </div>

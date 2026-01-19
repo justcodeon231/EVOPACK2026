@@ -27,7 +27,7 @@ type Vehicle = {
   previous_owners: number
   warranty?: string
   availability_status: string
-  image?: string
+  image_url?: string
   created_at: string
   updated_at: string
 }
@@ -206,7 +206,7 @@ function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         {/* Image */}
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <img
-            src={vehicle.image || '/placeholder.svg'}
+            src={vehicle.image_url || '/placeholder.svg'}
             alt={`${vehicle.brand} ${vehicle.model}`}
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
