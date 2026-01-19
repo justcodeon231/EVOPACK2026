@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { createVehicle, updateVehicle } from "@/app/actions/vehicles"
 import type { Vehicle } from "@/lib/types"
+import { ImageUpload } from "./image-upload"
 
 interface VehicleFormDialogProps {
   isOpen: boolean
@@ -213,12 +214,10 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="image_url">Image URL</Label>
-            <Input
-              id="image_url"
-              value={formData.image_url}
-              onChange={(e) => setFormData({ ...formData, image_url: e.target.value })}
-              placeholder="/assets/vehicles/..."
+            <Label>Vehicle Image</Label>
+            <ImageUpload
+              currentImage={formData.image_url}
+              onImageChange={(url) => setFormData({ ...formData, image_url: url })}
             />
           </div>
 
