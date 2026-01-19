@@ -29,7 +29,7 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
     mileage: vehicle?.mileage || 0,
     fuel_type: vehicle?.fuel_type || "Petrol",
     transmission: vehicle?.transmission || "Automatic",
-    body_type: vehicle?.body_style || "Sedan",
+    body_style: vehicle?.body_style || "Sedan",
     availability_status: vehicle?.availability_status || "Available",
     description: vehicle?.description || "",
     image_url: vehicle?.image_url || "",
@@ -61,7 +61,7 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
         mileage: 0,
         fuel_type: "Petrol",
         transmission: "Automatic",
-        body_type: "Sedan",
+        body_style: "Sedan",
         availability_status: "Available",
         description: "",
         image_url: "",
@@ -176,10 +176,10 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="body_type">Body Type</Label>
+              <Label htmlFor="body_style">Body Style</Label>
               <Select
-                value={formData.body_type}
-                onValueChange={(value) => setFormData({ ...formData, body_type: value })}
+                value={formData.body_style}
+                onValueChange={(value) => setFormData({ ...formData, body_style: value })}
               >
                 <SelectTrigger>
                   <SelectValue />
