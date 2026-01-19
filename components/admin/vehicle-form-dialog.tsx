@@ -62,7 +62,6 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
         transmission: "Automatic",
         body_style: "Sedan",
         availability_status: "Available",
-        description: "",
         image_url: "",
       })
     } else {
