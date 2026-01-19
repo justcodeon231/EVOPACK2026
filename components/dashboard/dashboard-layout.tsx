@@ -37,7 +37,7 @@ export function DashboardLayout({ children, currentUser, pageTitle, pageSubtext 
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
     { href: "/admin/leads", label: "Leads", icon: Users },
     { href: "/admin/vehicles", label: "Vehicles", icon: Car },
-    { href: "/admin/team", label: "Team Management", icon: UserCircle },
+    { href: "/admin/users", label: "Team Management", icon: UserCircle },
   ]
 
   const salesNavItems = [
