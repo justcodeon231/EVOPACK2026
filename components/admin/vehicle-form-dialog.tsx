@@ -31,7 +31,6 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
     transmission: vehicle?.transmission || "Automatic",
     body_style: vehicle?.body_style || "Sedan",
     availability_status: vehicle?.availability_status || "Available",
-    description: vehicle?.description || "",
     image_url: vehicle?.image_url || "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
