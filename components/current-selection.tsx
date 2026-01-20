@@ -1,42 +1,26 @@
 import { Card } from "@/components/ui/card"
 import Link from "next/link"
 
-export function CurrentSelection() {
-  const vehicles = [
-    {
-      id: 2,
-      brand: "BMW",
-      model: "M4 Competition",
-      year: 2023,
-      price: "R 2,150,000",
-      mileage: "4,500 km",
-      fuel: "Petrol",
-      image: "/assets/vehicles/bmw-m4-grey.jpg",
-      badge: "Available Now",
-    },
-    {
-      id: 3,
-      brand: "Ferrari",
-      model: "SF90 Stradale",
-      year: 2023,
-      price: "R 14,500,000",
-      mileage: "850 km",
-      fuel: "Hybrid",
-      image: "/assets/vehicles/ferrari-sf90-red.avif",
-      badge: "Exclusive",
-    },
-    {
-      id: 1,
-      brand: "BMW",
-      model: "1 Series",
-      year: 2021,
-      price: "R 450,000",
-      mileage: "48,000 km",
-      fuel: "Petrol",
-      image: "/assets/vehicles/bmw-1-series-black.jpg",
-      badge: "Available Now",
-    },
-  ]
+type Vehicle = {
+  id: string
+  brand: string
+  model: string
+  year: number
+  price: number
+  mileage: number
+  fuel_type: string
+  image_url?: string
+  condition: string
+}
+
+interface CurrentSelectionProps {
+  vehicles: Vehicle[]
+}
+
+export function CurrentSelection({ vehicles }: CurrentSelectionProps) {
+  if (vehicles.length === 0) {
+    return null
+  }
 
   return (
     <section className="py-16 md:py-24 lg:py-32 bg-background">
@@ -54,48 +38,46 @@ export function CurrentSelection() {
               <Link
                 key={vehicle.id}
                 href={`/vehicle/${vehicle.id}`}
-                className="opacity-0 animate-fade-in"
+                className="block group overflow-hidden border-border hover:border-accent/50 transition-all duration-300 opacity-0 animate-fade-in cursor-pointer"
                 style={{ animationDelay: `${index * 100}ms`, animationFillMode: "forwards" }}
               >
-                <Card className="group overflow-hidden border-border hover:border-accent/50 transition-all duration-300">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                    <img
-                      src={vehicle.image || "/placeholder.svg"}
-                      alt={`${vehicle.brand} ${vehicle.model}`}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
-                    />
-                    <div className="absolute top-3 md:top-4 left-3 md:left-4">
-                      <span className="inline-block px-2 md:px-3 py-1 bg-primary text-primary-foreground text-xs font-medium uppercase tracking-wider">
-                        {vehicle.brand}
+                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                  <img
+                    src={vehicle.image_url || "/placeholder.svg"}
+                    alt={`${vehicle.brand} ${vehicle.model}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 md:top-4 left-3 md:left-4">
+                    <span className="inline-block px-2 md:px-3 py-1 bg-primary text-primary-foreground text-xs font-medium uppercase tracking-wider">
+                      {vehicle.brand}
+                    </span>
+                  </div>
+                  {vehicle.condition === 'Excellent' && (
+                    <div className="absolute top-3 md:top-4 right-3 md:right-4">
+                      <span className="inline-block px-2 md:px-3 py-1 bg-accent text-primary text-xs font-medium uppercase tracking-wider">
+                        Pristine
                       </span>
                     </div>
-                    {vehicle.badge && (
-                      <div className="absolute top-3 md:top-4 right-3 md:right-4">
-                        <span className="inline-block px-2 md:px-3 py-1 bg-accent text-primary text-xs font-medium uppercase tracking-wider">
-                          {vehicle.badge}
-                        </span>
-                      </div>
-                    )}
-                  </div>
+                  )}
+                </div>
 
-                  <div className="p-4 md:p-6 space-y-3 md:space-y-4">
-                    <div>
-                      <h3 className="font-serif text-xl md:text-2xl text-foreground group-hover:text-accent transition-colors">
-                        {vehicle.model}
-                      </h3>
-                      <div className="flex items-center gap-3 mt-2 text-sm text-muted-foreground">
-                        <span>{vehicle.mileage}</span>
-                        <span>•</span>
-                        <span>{vehicle.fuel}</span>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 md:pt-4 border-t border-border">
-                      <div className="text-xl md:text-2xl font-serif text-foreground">{vehicle.price}</div>
+                <div className="p-4 md:p-6 space-y-3 md:space-y-4">
+                  <div>
+                    <h3 className="font-serif text-xl md:text-2xl text-foreground group-hover:text-accent transition-colors">
+                      {vehicle.model}
+                    </h3>
+                    <div className="flex items-center gap-3 mt-2 text-sm text-muted-foreground">
+                      <span>{vehicle.mileage.toLocaleString()} km</span>
+                      <span>•</span>
+                      <span>{vehicle.fuel_type}</span>
                     </div>
                   </div>
-                </Card>
+
+                  <div className="pt-3 md:pt-4 border-t border-border">
+                    <div className="text-xl md:text-2xl font-serif text-foreground">R {vehicle.price.toLocaleString()}</div>
+                  </div>
+                </div>
               </Link>
             ))}
           </div>

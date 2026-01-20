@@ -20,6 +20,8 @@ export default function FinancingPage() {
     email: "",
     phone: "",
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null)
 
   const calculateMonthlyPayment = () => {
     const price = Number.parseFloat(estimatorValues.vehiclePrice) || 0
@@ -32,9 +34,37 @@ export default function FinancingPage() {
     return isNaN(monthlyPayment) ? 0 : monthlyPayment
   }
 
-  const handleRequestBreakdown = () => {
-    console.log("[v0] Request breakdown form submitted:", formData)
-    setShowFullBreakdown(true)
+  const handleRequestBreakdown = async () => {
+    setIsSubmitting(true)
+    setSubmitStatus(null)
+
+    console.log("[v0] Submitting finance request:", formData)
+
+    const { createFinanceRequest } = await import('@/app/actions/finance')
+
+    const result = await createFinanceRequest({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      vehiclePrice: Number.parseFloat(estimatorValues.vehiclePrice) || 0,
+      deposit: Number.parseFloat(estimatorValues.deposit) || 0,
+      termMonths: Number.parseInt(estimatorValues.term) || 60,
+      estimatedMonthlyPayment: calculateMonthlyPayment(),
+    })
+
+    console.log("[v0] Finance request result:", result)
+
+    if (result.success) {
+      setSubmitStatus({ type: 'success', message: 'Thank you! We will contact you within 24 hours with a detailed breakdown.' })
+      setShowFullBreakdown(true)
+      setTimeout(() => {
+        setSubmitStatus(null)
+      }, 3000)
+    } else {
+      setSubmitStatus({ type: 'error', message: result.error || 'Failed to submit. Please try again.' })
+    }
+
+    setIsSubmitting(false)
   }
 
   return (
@@ -197,12 +227,22 @@ export default function FinancingPage() {
                     />
                   </div>
 
+                  {submitStatus && (
+                    <div className={`p-3 rounded-sm text-sm ${
+                      submitStatus.type === 'success' 
+                        ? 'bg-green-500/10 text-green-600 border border-green-500/20' 
+                        : 'bg-red-500/10 text-red-600 border border-red-500/20'
+                    }`}>
+                      {submitStatus.message}
+                    </div>
+                  )}
+
                   <Button
                     onClick={handleRequestBreakdown}
                     className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-                    disabled={!formData.name || !formData.email || !formData.phone}
+                    disabled={!formData.name || !formData.email || !formData.phone || isSubmitting}
                   >
-                    Request Full Breakdown
+                    {isSubmitting ? 'Submitting...' : 'Request Full Breakdown'}
                   </Button>
                 </div>
               </div>

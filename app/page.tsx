@@ -4,15 +4,27 @@ import { FinancingPartners } from "@/components/financing-partners"
 import { CurrentSelection } from "@/components/current-selection"
 import { CollectionGate } from "@/components/collection-gate"
 import { Footer } from "@/components/footer"
+import { getSupabaseServerClient } from "@/lib/supabase/server"
 
-export default function HomePage() {
+export const revalidate = 0 // Disable cache
+
+export default async function HomePage() {
+  const supabase = await getSupabaseServerClient()
+
+  // Fetch featured vehicles (latest 3)
+  const { data: vehicles } = await supabase
+    .from('vehicles')
+    .select('*')
+    .order('created_at', { ascending: false })
+    .limit(3)
+
   return (
     <div className="min-h-screen">
       <Navigation />
-      <main>
+      <main className="pt-16">
         <HeroSection />
         <FinancingPartners />
-        <CurrentSelection />
+        <CurrentSelection vehicles={vehicles || []} />
         <CollectionGate />
       </main>
       <Footer />

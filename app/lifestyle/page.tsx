@@ -17,6 +17,8 @@ export default function LifestylePage() {
     phone: "",
     message: "",
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null)
 
   const lifestyleItems = [
     {
@@ -57,10 +59,39 @@ export default function LifestylePage() {
     },
   ]
 
-  const handleSignalInterest = () => {
-    console.log("[v0] Interest form submitted:", { ...formData, itemId: selectedItem })
-    setSelectedItem(null)
-    setFormData({ name: "", email: "", phone: "", message: "" })
+  const handleSignalInterest = async () => {
+    setIsSubmitting(true)
+    setSubmitStatus(null)
+
+    console.log("[v0] Submitting lifestyle interest:", { ...formData, itemId: selectedItem })
+
+    const { createLead } = await import('@/app/actions/leads')
+
+    const selectedItemName = lifestyleItems.find(item => item.id === selectedItem)?.title || 'Lifestyle Item'
+
+    const result = await createLead({
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: `Interest in: ${selectedItemName}\n\n${formData.message}`,
+      source: 'lifestyle_page',
+      lead_type: 'lifestyle_interest',
+    })
+
+    console.log("[v0] Lifestyle interest result:", result)
+
+    if (result.success) {
+      setSubmitStatus({ type: 'success', message: 'Thank you! We will contact you soon to discuss this opportunity.' })
+      setTimeout(() => {
+        setSelectedItem(null)
+        setFormData({ name: "", email: "", phone: "", message: "" })
+        setSubmitStatus(null)
+      }, 2000)
+    } else {
+      setSubmitStatus({ type: 'error', message: result.error || 'Failed to submit. Please try again.' })
+    }
+
+    setIsSubmitting(false)
   }
 
   return (
@@ -167,12 +198,22 @@ export default function LifestylePage() {
                   rows={3}
                 />
               </div>
+              {submitStatus && (
+                <div className={`p-3 rounded-sm text-sm ${
+                  submitStatus.type === 'success' 
+                    ? 'bg-green-500/10 text-green-600 border border-green-500/20' 
+                    : 'bg-red-500/10 text-red-600 border border-red-500/20'
+                }`}>
+                  {submitStatus.message}
+                </div>
+              )}
+
               <Button
                 onClick={handleSignalInterest}
                 className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-                disabled={!formData.name || !formData.email || !formData.phone}
+                disabled={!formData.name || !formData.email || !formData.phone || isSubmitting}
               >
-                Submit Interest
+                {isSubmitting ? 'Submitting...' : 'Submit Interest'}
               </Button>
             </div>
           </div>

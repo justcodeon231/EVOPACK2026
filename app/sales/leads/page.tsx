@@ -57,54 +57,52 @@ export default function SalesLeads() {
   }
 
   return (
-    <DashboardLayout currentUser={currentUser}>
+    <DashboardLayout
+      currentUser={currentUser}
+      pageTitle="Assigned Leads"
+      pageSubtext={`${filteredLeads.length} of ${leads.length} leads`}
+    >
       <div className="space-y-6">
-        <div>
-          <h1 className="text-3xl font-semibold text-foreground">Assigned Leads</h1>
-          <p className="text-muted-foreground mt-1">
-            {filteredLeads.length} of {leads.length} leads
-          </p>
-        </div>
-
-        <div className="flex flex-col sm:flex-row gap-3">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              placeholder="Search by name, email, or phone..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-            />
-          </div>
-        </div>
-
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
-              <Filter className="h-4 w-4 text-muted-foreground" />
-              <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as LeadStatus | "all")}>
-                <SelectTrigger className="w-full sm:w-[200px]">
-                  <SelectValue placeholder="Status" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Statuses</SelectItem>
-                  <SelectItem value="new">New</SelectItem>
-                  <SelectItem value="in_discussion">In Discussion</SelectItem>
-                  <SelectItem value="closed">Closed</SelectItem>
-                </SelectContent>
-              </Select>
-              {(statusFilter !== "all" || searchQuery) && (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setStatusFilter("all")
-                    setSearchQuery("")
-                  }}
-                >
-                  <X className="h-4 w-4" />
-                </Button>
-              )}
+            <div className="space-y-3">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search by name, email, or phone..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Filter className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v as LeadStatus | "all")}>
+                  <SelectTrigger className="h-9">
+                    <SelectValue placeholder="Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Statuses</SelectItem>
+                    <SelectItem value="new">New</SelectItem>
+                    <SelectItem value="in_discussion">In Discussion</SelectItem>
+                    <SelectItem value="closed">Closed</SelectItem>
+                  </SelectContent>
+                </Select>
+                {(statusFilter !== "all" || searchQuery) && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9 flex-shrink-0"
+                    onClick={() => {
+                      setStatusFilter("all")
+                      setSearchQuery("")
+                    }}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -116,8 +114,7 @@ export default function SalesLeads() {
                 <thead className="bg-muted/50 border-b border-border/50">
                   <tr>
                     <th className="text-left p-3 font-medium">Name</th>
-                    <th className="text-left p-3 font-medium hidden md:table-cell">Contact</th>
-                    <th className="text-left p-3 font-medium hidden lg:table-cell">Type</th>
+                    <th className="text-left p-3 font-medium hidden md:table-cell">Vehicle</th>
                     <th className="text-left p-3 font-medium">Status</th>
                     <th className="text-left p-3 font-medium"></th>
                   </tr>
@@ -128,34 +125,33 @@ export default function SalesLeads() {
 
                     return (
                       <tr key={lead.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
-                        <td className="p-3">
+                        <td className="p-3 sm:p-4">
                           <div>
                             <p className="font-medium">{lead.full_name}</p>
-                            <p className="text-xs text-muted-foreground md:hidden">{lead.email}</p>
+                            <p className="text-xs text-muted-foreground">{lead.email}</p>
                             {vehicle && (
-                              <p className="text-xs text-muted-foreground">
+                              <p className="text-xs text-muted-foreground md:hidden mt-0.5">
                                 {vehicle.brand} {vehicle.model}
                               </p>
                             )}
                           </div>
                         </td>
-                        <td className="p-3 hidden md:table-cell">
-                          <div>
-                            <p className="text-xs">{lead.email}</p>
-                            <p className="text-xs text-muted-foreground">{lead.phone}</p>
-                          </div>
+                        <td className="p-3 sm:p-4 hidden md:table-cell">
+                          {vehicle && (
+                            <div>
+                              <p className="font-medium text-sm">
+                                {vehicle.brand} {vehicle.model}
+                              </p>
+                              <p className="text-xs text-muted-foreground">{vehicle.year}</p>
+                            </div>
+                          )}
                         </td>
-                        <td className="p-3 hidden lg:table-cell">
-                          <Badge variant="outline" className="text-xs">
-                            {getLeadTypeLabel(lead.lead_type)}
-                          </Badge>
-                        </td>
-                        <td className="p-3">
+                        <td className="p-3 sm:p-4">
                           <Badge className={getStatusColor(lead.status)}>
-                            {lead.status.replace("_", " ").toUpperCase()}
+                            {lead.status.replace('_', ' ').toUpperCase()}
                           </Badge>
                         </td>
-                        <td className="p-3">
+                        <td className="p-3 sm:p-4">
                           <Button
                             variant="ghost"
                             size="sm"

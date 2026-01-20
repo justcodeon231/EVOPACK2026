@@ -104,7 +104,14 @@ export function Footer() {
         </div>
       </footer>
 
-      <RequestViewingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} vehicleName="" />
+      <RequestViewingModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        vehicleName="Private Viewing Request"
+        vehiclePrice=""
+        vehicleImage=""
+        vehicleId=""
+      />
     </>
   )
 }

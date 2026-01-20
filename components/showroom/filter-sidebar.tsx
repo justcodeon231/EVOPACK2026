@@ -18,19 +18,16 @@ interface Filters {
 interface FilterSidebarProps {
   filters: Filters
   onFilterChange: (filters: Filters) => void
+  availableBrands: string[]
 }
 
-export function FilterSidebar({ filters, onFilterChange }: FilterSidebarProps) {
+export function FilterSidebar({ filters, onFilterChange, availableBrands }: FilterSidebarProps) {
   const [isOpen, setIsOpen] = useState(false)
 
+  // Build brands list from available brands in DB
   const brands = [
-    { name: "All", count: 22 },
-    { name: "BMW", count: 4 },
-    { name: "Ferrari", count: 1 },
-    { name: "Ford", count: 1 },
-    { name: "Hyundai", count: 2 },
-    { name: "Mercedes-Benz", count: 3 },
-    { name: "Porsche", count: 2 },
+    { name: "All", count: availableBrands.length },
+    ...availableBrands.map(brand => ({ name: brand, count: 1 }))
   ]
 
   const handleBrandToggle = (brand: string) => {

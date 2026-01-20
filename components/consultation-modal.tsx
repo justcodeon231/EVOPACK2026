@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
+import { createLead } from "@/app/actions/leads"
 
 interface ConsultationModalProps {
   isOpen: boolean
@@ -18,13 +19,40 @@ export function ConsultationModal({ isOpen, onClose }: ConsultationModalProps) {
     email: "",
     additionalInfo: "",
   })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitStatus, setSubmitStatus] = useState<{ type: 'success' | 'error', message: string } | null>(null)
 
   if (!isOpen) return null
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    console.log("Consultation request submitted:", formData)
-    onClose()
+    setIsSubmitting(true)
+    setSubmitStatus(null)
+
+    console.log('[v0] Submitting consultation request:', formData)
+
+    const result = await createLead({
+      name: formData.fullName,
+      email: formData.email,
+      phone: '',
+      message: formData.additionalInfo,
+      source: 'consultation_request',
+    })
+
+    console.log('[v0] Consultation request result:', result)
+
+    if (result.success) {
+      setSubmitStatus({ type: 'success', message: 'Thank you! We will contact you within 24 hours.' })
+      setTimeout(() => {
+        onClose()
+        setFormData({ fullName: '', email: '', additionalInfo: '' })
+        setSubmitStatus(null)
+      }, 2000)
+    } else {
+      setSubmitStatus({ type: 'error', message: result.error || 'Failed to submit. Please try again.' })
+    }
+
+    setIsSubmitting(false)
   }
 
   return (
@@ -97,8 +125,22 @@ export function ConsultationModal({ isOpen, onClose }: ConsultationModalProps) {
               />
             </div>
 
-            <Button type="submit" className="w-full bg-jasmine text-primary hover:bg-jasmine/90">
-              Submit Request
+            {submitStatus && (
+              <div className={`p-3 rounded-sm text-sm ${
+                submitStatus.type === 'success' 
+                  ? 'bg-green-500/10 text-green-600 border border-green-500/20' 
+                  : 'bg-red-500/10 text-red-600 border border-red-500/20'
+              }`}>
+                {submitStatus.message}
+              </div>
+            )}
+
+            <Button 
+              type="submit" 
+              className="w-full bg-jasmine text-primary hover:bg-jasmine/90"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Submitting...' : 'Submit Request'}
             </Button>
           </form>
         </div>
