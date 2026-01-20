@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { Button } from '@/components/ui/button'
@@ -30,7 +31,7 @@ type Vehicle = {
   previous_owners: number
   warranty?: string
   availability_status: string
-  image?: string
+  image_url?: string
   created_at: string
   updated_at: string
 }
@@ -42,8 +43,8 @@ interface VehicleDetailClientProps {
 export function VehicleDetailClient({ vehicle }: VehicleDetailClientProps) {
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  // Parse images - if image field exists use it, otherwise use placeholder
-  const images = vehicle.image ? [vehicle.image] : ['/placeholder.svg']
+  // Parse images - if image_url field exists use it, otherwise use placeholder
+  const images = vehicle.image_url ? [vehicle.image_url] : ['/placeholder.svg']
 
   // For now, show empty features - can be added later
   const features: string[] = []
@@ -166,8 +167,9 @@ export function VehicleDetailClient({ vehicle }: VehicleDetailClientProps) {
                   <Button
                     variant="outline"
                     className="w-full border-border hover:bg-muted bg-transparent"
+                    asChild
                   >
-                    Calculate Payments
+                    <Link href="/financing">Calculate Payments</Link>
                   </Button>
                 </div>
 

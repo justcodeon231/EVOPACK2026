@@ -16,35 +16,15 @@
 
 ---
 
-## How to Create New Users
+## ⚠️ User Creation Policy
 
-### Method 1: Using the Admin Panel (Recommended)
-
-1. **Login as Admin**
-   - Navigate to `/auth/login`
-   - Use the admin credentials above
-
-2. **Access Team Management**
-   - Click "Team Management" in the admin sidebar
-   - Click the "Add New User" button
-
-3. **Fill in User Details**
-   - Full Name: User's full name
-   - Email: User's work email (must be unique)
-   - Phone: User's phone number
-   - Role: Select either "Admin" or "Sales"
-   - Password: Secure password (min 8 characters)
-
-4. **Submit**
-   - Click "Create User"
-   - The system will:
-     - Create a Supabase Auth account
-     - Create a user profile in the database
-     - Link them together automatically via the trigger
+**User creation is restricted to Supabase backend only.** The website interface does NOT allow user creation for security reasons. Only authorized development team members with Supabase dashboard access can create new user accounts.
 
 ---
 
-### Method 2: Using Supabase Dashboard
+## How to Create New Users
+
+### Method 1: Using Supabase Dashboard (Recommended)
 
 1. **Access Supabase Dashboard**
    - Go to your Supabase project dashboard
@@ -70,7 +50,7 @@
 
 ---
 
-### Method 3: Using SQL (For Developers)
+### Method 2: Using SQL (For Developers)
 
 1. **Create Profile First**
    ```sql

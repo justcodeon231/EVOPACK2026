@@ -1,0 +1,288 @@
+"use client"
+
+import { useState } from "react"
+import { DashboardLayout } from "@/components/dashboard/dashboard-layout"
+import { Card, CardContent } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import type { User } from "@/lib/types"
+import { Search, Filter, X } from "lucide-react"
+import { updateLeadStatus } from "@/app/actions/leads"
+
+type Lead = {
+  id: string
+  full_name: string
+  email: string
+  phone: string
+  additional_info: string
+  source: string
+  lead_type: string
+  status: string
+  vehicle_id: string | null
+  created_at: string
+  vehicle?: {
+    id: string
+    brand: string
+    model: string
+    year: number
+    price: number
+  } | null
+}
+
+interface SalesLeadsClientProps {
+  currentUser: User
+  initialLeads: Lead[]
+}
+
+export function SalesLeadsClient({ currentUser, initialLeads }: SalesLeadsClientProps) {
+  const [leads, setLeads] = useState<Lead[]>(initialLeads)
+  const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
+  const [detailOpen, setDetailOpen] = useState(false)
+
+  const [searchQuery, setSearchQuery] = useState("")
+  const [statusFilter, setStatusFilter] = useState<string>("all")
+
+  const filteredLeads = leads.filter((lead) => {
+    if (statusFilter !== "all" && lead.status !== statusFilter) return false
+    if (searchQuery) {
+      const query = searchQuery.toLowerCase()
+      return (
+        lead.full_name.toLowerCase().includes(query) ||
+        lead.email.toLowerCase().includes(query) ||
+        lead.phone.includes(query)
+      )
+    }
+    return true
+  })
+
+  const handleStatusChange = async (leadId: string, newStatus: string) => {
+    const result = await updateLeadStatus(leadId, newStatus)
+    if (result.success) {
+      setLeads(leads.map((lead) => (lead.id === leadId ? { ...lead, status: newStatus } : lead)))
+      if (selectedLead?.id === leadId) {
+        setSelectedLead({ ...selectedLead, status: newStatus })
+      }
+    }
+  }
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case "new":
+        return "bg-blue-500/10 text-blue-500"
+      case "in_discussion":
+        return "bg-[#FF6B35]/10 text-[#FF6B35]"
+      case "closed":
+        return "bg-[#00D084]/10 text-[#00D084]"
+      default:
+        return "bg-muted"
+    }
+  }
+
+  const getLeadTypeLabel = (type: string) => {
+    return type
+      .split("_")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ")
+  }
+
+  return (
+    <DashboardLayout
+      currentUser={currentUser}
+      pageTitle="Assigned Leads"
+      pageSubtext={`${filteredLeads.length} of ${leads.length} leads`}
+    >
+      <div className="space-y-6">
+        <Card>
+          <CardContent className="p-4">
+            <div className="space-y-3">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  placeholder="Search by name, email, or phone..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="pl-10"
+                />
+              </div>
+
+              <div className="flex items-center gap-2">
+                <Filter className="h-4 w-4 text-muted-foreground flex-shrink-0" />
+                <Select value={statusFilter} onValueChange={(v) => setStatusFilter(v)}>
+                  <SelectTrigger className="h-9">
+                    <SelectValue placeholder="Status" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Statuses</SelectItem>
+                    <SelectItem value="new">New</SelectItem>
+                    <SelectItem value="in_discussion">In Discussion</SelectItem>
+                    <SelectItem value="closed">Closed</SelectItem>
+                  </SelectContent>
+                </Select>
+                {(statusFilter !== "all" || searchQuery) && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9 flex-shrink-0"
+                    onClick={() => {
+                      setStatusFilter("all")
+                      setSearchQuery("")
+                    }}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                )}
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-0">
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead className="bg-muted/50 border-b border-border/50">
+                  <tr>
+                    <th className="text-left p-3 font-medium">Name</th>
+                    <th className="text-left p-3 font-medium hidden md:table-cell">Vehicle</th>
+                    <th className="text-left p-3 font-medium">Status</th>
+                    <th className="text-left p-3 font-medium"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filteredLeads.map((lead) => (
+                    <tr key={lead.id} className="border-b border-border/50 hover:bg-muted/30 transition-colors">
+                      <td className="p-3 sm:p-4">
+                        <div>
+                          <p className="font-medium">{lead.full_name}</p>
+                          <p className="text-xs text-muted-foreground">{lead.email}</p>
+                          {lead.vehicle && (
+                            <p className="text-xs text-muted-foreground md:hidden mt-0.5">
+                              {lead.vehicle.brand} {lead.vehicle.model}
+                            </p>
+                          )}
+                        </div>
+                      </td>
+                      <td className="p-3 sm:p-4 hidden md:table-cell">
+                        {lead.vehicle && (
+                          <div>
+                            <p className="font-medium text-sm">
+                              {lead.vehicle.brand} {lead.vehicle.model}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{lead.vehicle.year}</p>
+                          </div>
+                        )}
+                      </td>
+                      <td className="p-3 sm:p-4">
+                        <Badge className={getStatusColor(lead.status)}>
+                          {lead.status.replace('_', ' ').toUpperCase()}
+                        </Badge>
+                      </td>
+                      <td className="p-3 sm:p-4">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          onClick={() => {
+                            setSelectedLead(lead)
+                            setDetailOpen(true)
+                          }}
+                        >
+                          View
+                        </Button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {filteredLeads.length === 0 && (
+          <Card>
+            <CardContent className="p-12 text-center">
+              <p className="text-muted-foreground">
+                {statusFilter !== "all" || searchQuery
+                  ? "No leads match your filters"
+                  : "No leads assigned yet"}
+              </p>
+            </CardContent>
+          </Card>
+        )}
+
+        <Dialog open={detailOpen} onOpenChange={setDetailOpen}>
+          <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle>Lead Details</DialogTitle>
+            </DialogHeader>
+            {selectedLead && (
+              <div className="space-y-6">
+                <div className="space-y-3">
+                  <h3 className="font-semibold text-lg">{selectedLead.full_name}</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <p className="text-muted-foreground">Email</p>
+                      <p>{selectedLead.email}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground">Phone</p>
+                      <p>{selectedLead.phone}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground">Lead Type</p>
+                      <p>{getLeadTypeLabel(selectedLead.lead_type)}</p>
+                    </div>
+                    <div>
+                      <p className="text-muted-foreground">Created</p>
+                      <p>{new Date(selectedLead.created_at).toLocaleDateString()}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {selectedLead.additional_info && (
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium">Additional Information</p>
+                    <p className="text-sm text-muted-foreground">{selectedLead.additional_info}</p>
+                  </div>
+                )}
+
+                {selectedLead.vehicle && (
+                  <Card className="bg-accent/5">
+                    <CardContent className="p-4">
+                      <p className="text-sm font-medium mb-2">Vehicle of Interest</p>
+                      <p className="font-semibold">
+                        {selectedLead.vehicle.brand} {selectedLead.vehicle.model} ({selectedLead.vehicle.year})
+                      </p>
+                      <p className="text-sm text-muted-foreground">R {selectedLead.vehicle.price.toLocaleString()}</p>
+                    </CardContent>
+                  </Card>
+                )}
+
+                <div className="space-y-3 pt-4 border-t border-border/50">
+                  <div className="space-y-2">
+                    <p className="text-sm font-medium">Update Status</p>
+                    <Select
+                      value={selectedLead.status}
+                      onValueChange={(v) => handleStatusChange(selectedLead.id, v)}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="new">New</SelectItem>
+                        <SelectItem value="in_discussion">In Discussion</SelectItem>
+                        <SelectItem value="closed">Closed</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+            )}
+          </DialogContent>
+        </Dialog>
+      </div>
+    </DashboardLayout>
+  )
+}

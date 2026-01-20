@@ -11,7 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Search, Filter, X } from 'lucide-react'
 import { updateLeadStatus, deleteLead, assignLead } from '@/app/actions/leads'
 import { getSalespeople } from '@/app/actions/users'
-import { mockUsers } from '@/lib/mock-data'
+import type { User } from '@/lib/types'
 
 type Lead = {
   id: string
@@ -35,11 +35,11 @@ type Lead = {
 }
 
 interface AdminLeadsClientProps {
+  currentUser: User
   initialLeads: Lead[]
 }
 
-export function AdminLeadsClient({ initialLeads }: AdminLeadsClientProps) {
-  const currentUser = mockUsers[0]
+export function AdminLeadsClient({ currentUser, initialLeads }: AdminLeadsClientProps) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads)
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
   const [detailOpen, setDetailOpen] = useState(false)

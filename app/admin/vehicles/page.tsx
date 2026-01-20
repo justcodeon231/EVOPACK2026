@@ -1,8 +1,27 @@
 import { getSupabaseServerClient } from '@/lib/supabase/server'
 import { AdminVehiclesClient } from './page-client'
+import { redirect } from 'next/navigation'
 
 export default async function AdminVehiclesPage() {
   const supabase = await getSupabaseServerClient()
+
+  // Get authenticated user
+  const { data: { user } } = await supabase.auth.getUser()
+  
+  if (!user) {
+    redirect('/auth/login')
+  }
+
+  // Get user profile
+  const { data: currentUser } = await supabase
+    .from('users')
+    .select('*')
+    .eq('auth_user_id', user.id)
+    .single()
+
+  if (!currentUser || currentUser.role !== 'admin') {
+    redirect('/sales')
+  }
 
   console.log('[v0] Fetching vehicles for admin panel')
 
@@ -18,5 +37,5 @@ export default async function AdminVehiclesPage() {
 
   console.log('[v0] Successfully fetched', vehicles?.length || 0, 'vehicles')
 
-  return <AdminVehiclesClient initialVehicles={vehicles || []} />
+  return <AdminVehiclesClient currentUser={currentUser} initialVehicles={vehicles || []} />
 }

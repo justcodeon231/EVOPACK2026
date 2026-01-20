@@ -35,7 +35,7 @@ export default async function SalesOverview() {
       created_at,
       vehicle:vehicles(brand, model, year, price)
     `)
-    .eq('assigned_sales_id', currentUser.id)
+    .eq('portfolio_manager_id', currentUser.id)
     .order('created_at', { ascending: false })
 
   // Calculate stats

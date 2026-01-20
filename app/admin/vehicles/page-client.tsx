@@ -7,18 +7,17 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { mockUsers } from "@/lib/mock-data"
 import { Plus, Search, Filter, X, Edit2, Trash2 } from "lucide-react"
-import type { Vehicle } from "@/lib/types"
+import type { Vehicle, User } from "@/lib/types"
 import { deleteVehicle } from "@/app/actions/vehicles"
 import { VehicleFormDialog } from "@/components/admin/vehicle-form-dialog"
 
 interface AdminVehiclesClientProps {
+  currentUser: User
   initialVehicles: Vehicle[]
 }
 
-export function AdminVehiclesClient({ initialVehicles }: AdminVehiclesClientProps) {
-  const currentUser = mockUsers[0]
+export function AdminVehiclesClient({ currentUser, initialVehicles }: AdminVehiclesClientProps) {
   const [vehicles, setVehicles] = useState(initialVehicles)
   const [formOpen, setFormOpen] = useState(false)
   const [editingVehicle, setEditingVehicle] = useState<Vehicle | null>(null)

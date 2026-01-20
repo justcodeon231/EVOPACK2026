@@ -11,6 +11,7 @@ export async function createLead(data: {
   source: string
   vehicle_id?: string
   lead_type?: string
+  portfolio_manager_id?: string | null
 }) {
   try {
     const supabase = await getSupabaseServerClient()
@@ -47,6 +48,7 @@ export async function createLead(data: {
           source: dbSource,
           lead_type: lead_type,
           vehicle_id: data.vehicle_id || null,
+          portfolio_manager_id: data.portfolio_manager_id || null,
           status: 'new',
         },
       ])
@@ -98,7 +100,7 @@ export async function assignLead(leadId: string, salesPersonId: string) {
 
     const { error } = await supabase
       .from('leads')
-      .update({ assigned_to: salesPersonId, updated_at: new Date().toISOString() })
+      .update({ portfolio_manager_id: salesPersonId, updated_at: new Date().toISOString() })
       .eq('id', leadId)
 
     if (error) {

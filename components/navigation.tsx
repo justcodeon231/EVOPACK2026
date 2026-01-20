@@ -12,8 +12,8 @@ const navLinks = [
   { href: "/showroom", label: "Showroom" },
   { href: "/about", label: "About" },
   { href: "/financing", label: "Financing" },
-  { href: "/lifestyle", label: "Lifestyle" },
-  { href: "/private-access", label: "Private Access" },
+  /*{ href: "/lifestyle", label: "Lifestyle" },*/
+  /*{ href: "/private-access", label: "Private Access" },*/
 ]
 
 export function Navigation() {

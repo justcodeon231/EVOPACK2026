@@ -2,7 +2,7 @@
 
 import React from "react"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -22,30 +22,84 @@ interface VehicleFormDialogProps {
 
 export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: VehicleFormDialogProps) {
   const [formData, setFormData] = useState({
-    brand: vehicle?.brand || "",
-    model: vehicle?.model || "",
-    year: vehicle?.year || new Date().getFullYear(),
-    price: vehicle?.price || 0,
-    mileage: vehicle?.mileage || 0,
-    fuel_type: vehicle?.fuel_type || "Petrol",
-    transmission: vehicle?.transmission || "Automatic",
-    drive_type: vehicle?.drive_type || "RWD",
-    body_style: vehicle?.body_style || "Sedan",
-    exterior_color: vehicle?.exterior_color || "",
-    interior_color: vehicle?.interior_color || "",
-    engine: vehicle?.engine || "",
-    power: vehicle?.power || "",
-    seats: vehicle?.seats || 5,
-    doors: vehicle?.doors || 4,
-    condition: vehicle?.condition || "Excellent",
-    service_history: vehicle?.service_history || "",
-    previous_owners: vehicle?.previous_owners || 0,
-    warranty: vehicle?.warranty || "",
-    availability_status: vehicle?.availability_status || "Available",
-    image_url: vehicle?.image_url || "",
+    brand: "",
+    model: "",
+    year: new Date().getFullYear(),
+    price: 0,
+    mileage: 0,
+    fuel_type: "Petrol",
+    transmission: "Automatic",
+    drive_type: "RWD",
+    body_style: "Sedan",
+    exterior_color: "",
+    interior_color: "",
+    engine: "",
+    power: "",
+    seats: 5,
+    doors: 4,
+    condition: "Excellent",
+    service_history: "",
+    previous_owners: 0,
+    warranty: "",
+    availability_status: "Available",
+    image_url: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState("")
+
+  // Update form data when vehicle prop changes
+  useEffect(() => {
+    if (vehicle) {
+      setFormData({
+        brand: vehicle.brand || "",
+        model: vehicle.model || "",
+        year: vehicle.year || new Date().getFullYear(),
+        price: vehicle.price || 0,
+        mileage: vehicle.mileage || 0,
+        fuel_type: vehicle.fuel_type || "Petrol",
+        transmission: vehicle.transmission || "Automatic",
+        drive_type: vehicle.drive_type || "RWD",
+        body_style: vehicle.body_style || "Sedan",
+        exterior_color: vehicle.exterior_color || "",
+        interior_color: vehicle.interior_color || "",
+        engine: vehicle.engine || "",
+        power: vehicle.power || "",
+        seats: vehicle.seats || 5,
+        doors: vehicle.doors || 4,
+        condition: vehicle.condition || "Excellent",
+        service_history: vehicle.service_history || "",
+        previous_owners: vehicle.previous_owners || 0,
+        warranty: vehicle.warranty || "",
+        availability_status: vehicle.availability_status || "Available",
+        image_url: vehicle.image_url || "",
+      })
+    } else {
+      // Reset form for new vehicle
+      setFormData({
+        brand: "",
+        model: "",
+        year: new Date().getFullYear(),
+        price: 0,
+        mileage: 0,
+        fuel_type: "Petrol",
+        transmission: "Automatic",
+        drive_type: "RWD",
+        body_style: "Sedan",
+        exterior_color: "",
+        interior_color: "",
+        engine: "",
+        power: "",
+        seats: 5,
+        doors: 4,
+        condition: "Excellent",
+        service_history: "",
+        previous_owners: 0,
+        warranty: "",
+        availability_status: "Available",
+        image_url: "",
+      })
+    }
+  }, [vehicle, isOpen])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()

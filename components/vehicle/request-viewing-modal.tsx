@@ -58,7 +58,7 @@ export function RequestViewingModal({
 
     console.log('[v0] Submitting viewing request:', formData)
 
-    const message = `Portfolio Manager: ${formData.portfolioManager}\nRequirements: ${formData.requirements}`
+    const message = formData.requirements || 'No additional requirements specified'
 
     // Determine source based on whether we have a vehicle ID
     const source = vehicleId ? 'viewing_request' : 'footer_private_viewing'
@@ -70,6 +70,7 @@ export function RequestViewingModal({
       message: message,
       source: source,
       vehicle_id: vehicleId,
+      portfolio_manager_id: formData.portfolioManager || null,
     })
 
     console.log('[v0] Viewing request result:', result)
