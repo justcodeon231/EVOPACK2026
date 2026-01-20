@@ -40,6 +40,13 @@ export function DashboardLayout({ children, currentUser, pageTitle, pageSubtext 
     { href: "/admin/users", label: "Team Management", icon: UserCircle },
   ]
 
+  const signOutNavItem = {
+  label: "Sign Out",
+  icon: LogOut,
+  action: handleLogout,
+  }
+
+
   const salesNavItems = [
     { href: "/sales", label: "Dashboard", icon: LayoutDashboard },
     { href: "/sales/leads", label: "Assigned Leads", icon: Users },
@@ -90,26 +97,41 @@ export function DashboardLayout({ children, currentUser, pageTitle, pageSubtext 
 
           {/* Navigation */}
           <nav className="flex-1 p-4 space-y-1">
-            {navItems.map((item) => {
-              const Icon = item.icon
-              const isActive = pathname === item.href
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-colors ${
-                    isActive
-                      ? "bg-jasmine/10 text-foreground font-medium border-l-2 border-jasmine"
-                      : "text-muted-foreground hover:bg-accent/10 hover:text-foreground"
-                  }`}
-                >
-                  <Icon className="h-4 w-4" />
-                  {item.label}
-                </Link>
-              )
-            })}
-          </nav>
+          {navItems.map((item) => {
+            const Icon = item.icon
+            const isActive = pathname === item.href
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-colors ${
+                  isActive
+                    ? "bg-jasmine/10 text-foreground font-medium border-l-2 border-jasmine"
+                    : "text-muted-foreground hover:bg-accent/10 hover:text-foreground"
+                }`}
+              >
+                <Icon className="h-4 w-4" />
+                {item.label}
+              </Link>
+            )
+          })
+          }
+
+          {/* Sign Out – last nav item */}
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false)
+              handleLogout()
+            }}
+            disabled={isLoggingOut}
+            className="flex w-full items-center gap-3 px-4 py-2.5 rounded-lg text-sm text-muted-foreground hover:bg-accent/10 hover:text-foreground transition-colors"
+          >
+            <LogOut className="h-4 w-4" />
+            {isLoggingOut ? "Signing out..." : "Sign Out"}
+          </button>
+        </nav>
+
 
           {/* User info */}
           <div className="p-4 border-t border-border/50 space-y-3">
@@ -122,16 +144,6 @@ export function DashboardLayout({ children, currentUser, pageTitle, pageSubtext 
                 {currentUser.role}
               </Badge>
             </div>
-            <Button 
-              variant="outline" 
-              size="sm" 
-              className="w-full bg-transparent"
-              onClick={handleLogout}
-              disabled={isLoggingOut}
-            >
-              <LogOut className="h-4 w-4 mr-2" />
-              {isLoggingOut ? "Signing out..." : "Sign Out"}
-            </Button>
           </div>
         </div>
       </aside>

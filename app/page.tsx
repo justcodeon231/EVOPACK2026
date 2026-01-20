@@ -23,9 +23,9 @@ export default async function HomePage() {
       <Navigation />
       <main className="pt-16">
         <HeroSection />
-        <FinancingPartners />
         <CurrentSelection vehicles={vehicles || []} />
         <CollectionGate />
+        <FinancingPartners />
       </main>
       <Footer />
     </div>
