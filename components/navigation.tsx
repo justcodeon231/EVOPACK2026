@@ -127,28 +127,27 @@ export function Navigation() {
                 </Link>
               )
             })}
+            {/* Bottom Actions */}
+            <div className="p-4 border-t border-border/50 space-y-2">
+              <Button
+                variant="outline"
+                size="lg"
+                asChild
+                className="w-full bg-transparent"
+                onClick={() => setMobileMenuOpen(false)}
+                >
+                <Link href="/auth/login">Sign In</Link>
+              </Button>
+              <Button
+                size="lg"
+                asChild
+                className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
+                onClick={() => setMobileMenuOpen(false)}
+                >
+                <Link href="/showroom">Request Viewing</Link>
+              </Button>
+            </div>
           </nav>
-
-          {/* Bottom Actions */}
-          <div className="p-4 border-t border-border/50 space-y-2">
-            <Button
-              variant="outline"
-              size="lg"
-              asChild
-              className="w-full bg-transparent"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <Link href="/auth/login">Sign In</Link>
-            </Button>
-            <Button
-              size="lg"
-              asChild
-              className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <Link href="/showroom">Request Viewing</Link>
-            </Button>
-          </div>
         </div>
       </aside>
 
