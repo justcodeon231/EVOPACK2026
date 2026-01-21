@@ -35,7 +35,7 @@ export function HeroSection() {
           />
         </div>
 
-        <div className="relative z-10 container mx-auto px-4 md:px-6 lg:px-12 pt-15 md:pt-32 pb-16 md:pb-20">
+        <div className="relative z-10 container mx-auto px-4 md:px-6 lg:px-12 pt-15 md:pt-32 pb-16 md:pb-15">
           <div className="max-w-4xl mx-auto text-center space-y-6 md:space-y-8">
             {/* Eyebrow */}
             <div className="inline-block">
@@ -69,7 +69,7 @@ export function HeroSection() {
               </Button>
             </div>
 
-            <div className="grid grid-cols-3 pb-10 gap-4 md:gap-8 pt-12 md:pt-16 max-w-2xl mx-auto px-4">
+            <div className="grid grid-cols-3 pb-5 gap-4 md:gap-8 pt-12 md:pt-16 max-w-2xl mx-auto px-4">
               <div className="space-y-1 md:space-y-2">
                 <div className="text-2xl md:text-3xl lg:text-4xl font-serif text-foreground">250+</div>
                 <div className="text-[10px] md:text-xs uppercase tracking-wider text-muted-foreground">
