@@ -52,7 +52,7 @@ export function Navigation() {
         <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
           <Link href="/" className="group flex-shrink-0 flex items-center gap-2">
-            <div className="relative h-8 w-32 md:h-10 md:w-40">
+            <div className="relative h-11 w-36 md:h-14 md:w-44">
               <Image 
                 src="/assets/home/hero/nav-logo.png" 
                 alt="EvoPack Mobility Group Logo" 
