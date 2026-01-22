@@ -30,7 +30,7 @@ export function RequestViewingModal({
     fullName: "",
     email: "",
     phone: "",
-    portfolioManager: "",
+    assignedSalesId: "",
     requirements: "",
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -70,7 +70,7 @@ export function RequestViewingModal({
       message: message,
       source: source,
       vehicle_id: vehicleId,
-      portfolio_manager_id: formData.portfolioManager || null,
+      assigned_sales_id: formData.assignedSalesId || null,
     })
 
     console.log('[v0] Viewing request result:', result)
@@ -79,7 +79,7 @@ export function RequestViewingModal({
       setSubmitStatus({ type: 'success', message: 'Thank you! We will contact you soon to arrange your viewing.' })
       setTimeout(() => {
         onClose()
-        setFormData({ fullName: '', email: '', phone: '', portfolioManager: '', requirements: '' })
+        setFormData({ fullName: '', email: '', phone: '', assignedSalesId: '', requirements: '' })
         setSubmitStatus(null)
       }, 2000)
     } else {
@@ -192,15 +192,15 @@ export function RequestViewingModal({
                 </div>
               </div>
 
-              {/* Portfolio Manager - Optional */}
+              {/* Assigned Salesperson - Optional */}
               <div className="space-y-2">
-                <Label htmlFor="portfolioManager" className="text-sm text-foreground">
-                  Select a Portfolio Manager <span className="text-muted-foreground">(Optional)</span>
+                <Label htmlFor="assignedSalesId" className="text-sm text-foreground">
+                  Select a Salesperson <span className="text-muted-foreground">(Optional)</span>
                 </Label>
                 <select
-                  id="portfolioManager"
-                  value={formData.portfolioManager}
-                  onChange={(e) => setFormData({ ...formData, portfolioManager: e.target.value })}
+                  id="assignedSalesId"
+                  value={formData.assignedSalesId}
+                  onChange={(e) => setFormData({ ...formData, assignedSalesId: e.target.value })}
                   className="w-full px-3 py-2 text-sm bg-card border border-border rounded-md text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
                 >
                   <option value="">No Preference</option>

@@ -32,7 +32,7 @@ export default async function SalesLeadsPage() {
       *,
       vehicle:vehicles(id, brand, model, year, price)
     `)
-    .eq('portfolio_manager_id', currentUser.id)
+    .eq('assigned_sales_id', currentUser.id)
     .order('created_at', { ascending: false })
 
   console.log('[v0] Found', assignedLeads?.length || 0, 'assigned leads')

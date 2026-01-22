@@ -87,33 +87,6 @@ export default function FinancingPage() {
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="py-24 bg-muted/30">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="max-w-3xl mx-auto space-y-6 text-lg text-muted-foreground leading-relaxed">
-            <p>
-              Acquisition is not simply a matter of capital—it is a question of strategic financial architecture.
-              Whether you seek to preserve liquidity, leverage existing assets, or structure a portfolio acquisition, we
-              work with you to design the optimal financial framework.
-            </p>
-            <p>
-              Our relationships with South Africa's premier financial institutions enable us to access preferential
-              rates and bespoke terms unavailable through conventional channels.
-            </p>
-            <p>
-              This is not a standardized product. Every financing arrangement is tailored, discreet, and structured with
-              your specific requirements in mind.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <FinancingPartnersMarquee
-        showHeading={true}
-        heading="Bespoke Financing Partners"
-        subheading="We leverage our status with South Africa's leading financial institutions"
-      />
-
       {/* Finance Estimator */}
       <section className="py-24 bg-muted/30">
         <div className="container mx-auto px-6 lg:px-12">
@@ -133,7 +106,7 @@ export default function FinancingPage() {
                   value={estimatorValues.vehiclePrice}
                   onChange={(e) => setEstimatorValues({ ...estimatorValues, vehiclePrice: e.target.value })}
                   className="text-lg"
-                />
+                  />
               </div>
 
               <div className="space-y-2">
@@ -145,7 +118,7 @@ export default function FinancingPage() {
                   value={estimatorValues.deposit}
                   onChange={(e) => setEstimatorValues({ ...estimatorValues, deposit: e.target.value })}
                   className="text-lg"
-                />
+                  />
               </div>
 
               <div className="space-y-2">
@@ -155,7 +128,7 @@ export default function FinancingPage() {
                   value={estimatorValues.term}
                   onChange={(e) => setEstimatorValues({ ...estimatorValues, term: e.target.value })}
                   className="w-full px-4 py-3 text-lg bg-background border border-border rounded-sm text-foreground focus:outline-none focus:border-accent"
-                >
+                  >
                   <option value="12">12 months</option>
                   <option value="24">24 months</option>
                   <option value="36">36 months</option>
@@ -202,7 +175,7 @@ export default function FinancingPage() {
                       placeholder="Your full name"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    />
+                      />
                   </div>
 
                   <div className="space-y-2">
@@ -213,7 +186,7 @@ export default function FinancingPage() {
                       placeholder="your@email.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    />
+                      />
                   </div>
 
                   <div className="space-y-2">
@@ -224,7 +197,7 @@ export default function FinancingPage() {
                       placeholder="+27 XX XXX XXXX"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    />
+                      />
                   </div>
 
                   {submitStatus && (
@@ -247,6 +220,33 @@ export default function FinancingPage() {
                 </div>
               </div>
             )}
+          </div>
+        </div>
+      </section>
+
+      <FinancingPartnersMarquee
+        showHeading={true}
+        heading="Bespoke Financing Partners"
+        subheading="We leverage our status with South Africa's leading financial institutions"
+      />
+
+      {/* Introduction */}
+      <section className="py-24 bg-muted/30">
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl mx-auto space-y-6 text-lg text-muted-foreground leading-relaxed">
+            <p>
+              Acquisition is not simply a matter of capital—it is a question of strategic financial architecture.
+              Whether you seek to preserve liquidity, leverage existing assets, or structure a portfolio acquisition, we
+              work with you to design the optimal financial framework.
+            </p>
+            <p>
+              Our relationships with South Africa's premier financial institutions enable us to access preferential
+              rates and bespoke terms unavailable through conventional channels.
+            </p>
+            <p>
+              This is not a standardized product. Every financing arrangement is tailored, discreet, and structured with
+              your specific requirements in mind.
+            </p>
           </div>
         </div>
       </section>

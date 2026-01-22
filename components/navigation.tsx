@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { ThemeToggle } from "@/components/theme-toggle"
@@ -50,7 +51,16 @@ export function Navigation() {
       }`}>
         <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
           {/* Brand */}
-          <Link href="/" className="group flex-shrink-0">
+          <Link href="/" className="group flex-shrink-0 flex items-center gap-2">
+            <div className="relative h-8 w-32 md:h-10 md:w-40">
+              <Image 
+                src="/assets/home/hero/nav-logo.png" 
+                alt="EvoPack Mobility Group Logo" 
+                fill
+                className="object-contain transition-opacity duration-200 group-hover:opacity-80"
+                priority
+              />
+            </div>
             <span className="font-serif text-xl md:text-2xl tracking-tight text-foreground group-hover:text-accent transition-colors duration-200">
               EvoPack
             </span>
