@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { FinancingPartnersMarquee } from "@/components/financing-partners-marquee"
+import { WhatsAppFloat } from "@/components/whatsapp-float"
 
 export default function FinancingPage() {
   const [estimatorValues, setEstimatorValues] = useState({
@@ -252,6 +253,7 @@ export default function FinancingPage() {
       </section>
 
       <Footer />
+      <WhatsAppFloat />
     </div>
   )
 }

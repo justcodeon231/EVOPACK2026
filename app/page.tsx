@@ -4,6 +4,7 @@ import { FinancingPartners } from "@/components/financing-partners"
 import { CurrentSelection } from "@/components/current-selection"
 import { CollectionGate } from "@/components/collection-gate"
 import { Footer } from "@/components/footer"
+import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { getSupabaseServerClient } from "@/lib/supabase/server"
 
 export const revalidate = 0 // Disable cache

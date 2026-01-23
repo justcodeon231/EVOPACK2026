@@ -2,6 +2,7 @@ import { Navigation } from '@/components/navigation'
 import { Footer } from '@/components/footer'
 import { ScrollToTopButton } from '@/components/scroll-to-top-button'
 import { FinancingPartnersMarquee } from '@/components/financing-partners-marquee'
+import { WhatsAppFloat } from '@/components/whatsapp-float'
 import { getSupabaseServerClient } from '@/lib/supabase/server'
 import { ShowroomClient } from './page-client'
 
@@ -57,6 +58,7 @@ export default async function ShowroomPage() {
       <ScrollToTopButton />
 
       <Footer />
+      <WhatsAppFloat />
     </div>
   )
 }

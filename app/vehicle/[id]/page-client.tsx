@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { VehicleGallery } from '@/components/vehicle/vehicle-gallery'
 import { RequestViewingModal } from '@/components/vehicle/request-viewing-modal'
 import { FinancingPartnersMarquee } from '@/components/financing-partners-marquee'
+import { WhatsAppFloat } from '@/components/whatsapp-float'
 
 type Vehicle = {
   id: string
@@ -107,7 +108,7 @@ export function VehicleDetailClient({ vehicle }: VehicleDetailClientProps) {
                   size="lg"
                   className="bg-primary text-primary-foreground hover:bg-primary/90"
                 >
-                  Request Private Viewing
+                  Discuss This Vehicle
                 </Button>
               </div>
             </div>
@@ -291,7 +292,7 @@ export function VehicleDetailClient({ vehicle }: VehicleDetailClientProps) {
                 size="lg"
                 className="bg-accent text-primary hover:bg-accent/90 w-full md:w-auto"
               >
-                Request Private Viewing
+                Discuss This Vehicle
               </Button>
             </div>
           </div>
@@ -304,11 +305,12 @@ export function VehicleDetailClient({ vehicle }: VehicleDetailClientProps) {
           size="lg"
           className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
         >
-          Request Private Viewing
+          Discuss This Vehicle
         </Button>
       </div>
 
       <Footer />
+      <WhatsAppFloat />
 
       <RequestViewingModal
         isOpen={isModalOpen}

@@ -57,7 +57,7 @@ export function Footer() {
                     onClick={() => setIsModalOpen(true)}
                     className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors text-left"
                   >
-                    Private Viewing
+                    Have a Car Sourced
                   </button>
                 </li>
                 <li>
@@ -75,7 +75,16 @@ export function Footer() {
             <div className="space-y-4">
               <h3 className="text-sm uppercase tracking-widest font-medium">Contact</h3>
               <ul className="space-y-2">
-                <li className="text-sm text-primary-foreground/70">+27 (0) 11 234 5678</li>
+                <li>
+                  <a
+                    href="https://wa.me/27652288169?text=Good%20day%2C%20I%20am%20interested%20in%20discussing%20vehicle%20acquisition%20with%20EvoPack%20Mobility%20Group."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                  >
+                    +27 65 228 8169
+                  </a>
+                </li>
                 <li className="text-sm text-primary-foreground/70">enquiries@evopack.co.za</li>
                 <li className="text-sm text-primary-foreground/70">Sandton, Johannesburg</li>
               </ul>

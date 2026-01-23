@@ -15,7 +15,7 @@ export default function AboutPage() {
       image: "/assets/about/team/michael-dubois.jpg",
     },
     {
-      name: "Sarah van der Berg",
+      name: "John van der Berg",
       title: "Senior Curator",
       role: "Heritage marques & provenance verification",
       image: "/assets/about/team/sarah-van-der-berg.jpg",

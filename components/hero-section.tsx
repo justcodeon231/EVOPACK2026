@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { ConsultationModal } from "@/components/consultation-modal"
+import { StickyCTABar } from "@/components/sticky-cta-bar"
 import { useTheme } from "@/lib/theme-provider"
 
 export function HeroSection() {
@@ -64,8 +65,8 @@ export function HeroSection() {
                 variant="outline"
                 className="border-border hover:bg-muted px-8 bg-transparent"
                 onClick={() => setIsModalOpen(true)}
-                >
-                Schedule Consultation
+              >
+                Speak to the Founder
               </Button>
             </div>
 
@@ -111,6 +112,7 @@ export function HeroSection() {
       </section>
 
       <ConsultationModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <StickyCTABar onConsultationClick={() => setIsModalOpen(true)} />
     </>
   )
 }
