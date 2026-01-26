@@ -53,7 +53,7 @@
 ### Method 2: Using SQL (For Developers)
 
 1. **Create Profile First**
-   ```sql
+   \`\`\`sql
    INSERT INTO users (id, email, full_name, role, phone)
    VALUES (
      'user-id-here',
@@ -62,18 +62,18 @@
      'sales',
      '+27 XX XXX XXXX'
    );
-   ```
+   \`\`\`
 
 2. **Create Auth User**
    - Use the Supabase Admin API or Dashboard
    - The trigger will automatically link them if emails match
 
 3. **Or Link Manually**
-   ```sql
+   \`\`\`sql
    UPDATE users
    SET auth_user_id = 'auth-uuid-here'
    WHERE email = 'user@evopack.com';
-   ```
+   \`\`\`
 
 ---
 
@@ -127,9 +127,9 @@
 - Check `role` column in users table
 - Should be either "admin" or "sales" (lowercase)
 - Update via SQL:
-  ```sql
+  \`\`\`sql
   UPDATE users SET role = 'admin' WHERE email = 'user@evopack.com';
-  ```
+  \`\`\`
 
 ### User Not Seeing Data
 - Verify RLS policies are applied
@@ -142,7 +142,7 @@
 
 Run these in order to set up the test environment:
 
-```bash
+\`\`\`bash
 # 1. Execute the test users script
 # This creates the user profiles
 scripts/05-create-test-users.sql
@@ -150,6 +150,6 @@ scripts/05-create-test-users.sql
 # 2. Create auth accounts via Admin Panel
 # Login to /auth/login and use the Team Management page
 # Or use the Supabase Dashboard Authentication section
-```
+\`\`\`
 
 The trigger will automatically link auth accounts to profiles when emails match.
