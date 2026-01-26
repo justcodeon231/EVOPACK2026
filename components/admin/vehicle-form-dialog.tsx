@@ -248,7 +248,7 @@ export function VehicleFormDialog({ isOpen, onClose, vehicle, onSuccess }: Vehic
                   <SelectItem value="Coupe">Coupe</SelectItem>
                   <SelectItem value="Convertible">Convertible</SelectItem>
                   <SelectItem value="Hatchback">Hatchback</SelectItem>
-                  <SelectItem value="Truck">Truck</SelectItem>
+                  <SelectItem value="Bakkie">Bakkie</SelectItem>
                 </SelectContent>
               </Select>
             </div>

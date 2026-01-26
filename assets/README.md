@@ -4,7 +4,7 @@ This directory contains all media assets for the EvoPack Mobility Group website,
 
 ## Directory Structure
 
-```
+\`\`\`
 assets/
 ├── home/
 │   └── hero/
@@ -27,7 +27,7 @@ assets/
     ├── lifestyle-1.jpg (1200x800px, editorial image)
     ├── lifestyle-2.jpg (1200x800px, editorial image)
     └── lifestyle-3.jpg (1200x800px, editorial image)
-```
+\`\`\`
 
 ## Asset Guidelines
 
