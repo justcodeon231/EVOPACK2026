@@ -2,17 +2,14 @@
 
 ## Test User Credentials
 
-### Admin User
-- **Email:** `admin@evopack.com`
-- **Password:** `Admin123!EvoPack`
-- **Role:** Admin
-- **Access:** Full access to all leads, vehicles, and team management
+⚠️ **SECURITY WARNING**: Test user credentials are no longer hardcoded in this documentation. Credentials are managed exclusively through the Supabase Authentication dashboard and should never be shared in version control or documentation.
 
-### Sales User
-- **Email:** `sales@evopack.com`
-- **Password:** `Sales123!EvoPack`
-- **Role:** Sales
-- **Access:** View assigned leads and dashboard
+### Test Users Setup
+Test users will be created via the SQL scripts (scripts/05-create-test-users.sql). Passwords should be set individually in Supabase Auth and changed immediately after first login.
+
+**User Roles:**
+- **Admin Role:** Full access to all leads, vehicles, and team management
+- **Sales Role:** View assigned leads and dashboard only
 
 ---
 
@@ -153,3 +150,40 @@ scripts/05-create-test-users.sql
 \`\`\`
 
 The trigger will automatically link auth accounts to profiles when emails match.
+
+---
+
+## Security Best Practices
+
+### For Development Team
+
+1. **Never hardcode passwords or credentials** in code, documentation, or configuration files
+2. **Use environment variables** for all sensitive data (API keys, database URLs, secrets)
+3. **Rotate credentials regularly**, especially after team changes
+4. **Use Supabase Vault** for long-term secret storage when available
+5. **Enable RLS policies** on all sensitive tables to prevent unauthorized access
+6. **Enable MFA** in Supabase Auth for all admin accounts
+7. **Review Row Level Security policies** quarterly
+8. **Audit authentication logs** regularly in Supabase Dashboard
+9. **Disable public access** to storage buckets unless explicitly required
+10. **Use HTTPS only** for all API communication
+
+### Environment Variables Required
+
+These must be set in your `.env.local` (local development) and Vercel project settings:
+- `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL (public)
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Your Supabase anonymous key (public for browser)
+- Additional secrets should NOT be exposed to the browser
+
+### Before Handoff
+
+- [ ] Remove all test user credentials from documentation
+- [ ] Ensure all hardcoded URLs are environment-based
+- [ ] Review and update all RLS policies
+- [ ] Rotate all Supabase keys (create new ones, delete old ones)
+- [ ] Change all test account passwords
+- [ ] Disable test accounts if no longer needed
+- [ ] Review audit logs for any suspicious activity
+- [ ] Verify CORS settings in Supabase
+- [ ] Check that storage buckets have appropriate RLS policies
+- [ ] Document all environment variables needed for production deployment
